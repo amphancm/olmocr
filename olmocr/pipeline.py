@@ -609,6 +609,12 @@ async def vllm_server_task(model_name_or_path, args, semaphore, unknown_args=Non
     if args.max_model_len is not None:
         cmd.extend(["--max-model-len", str(args.max_model_len)])
 
+    if args.tokenizer is not None:
+        cmd.extend(["--tokenizer", args.tokenizer])
+
+    if args.tokenizer_revision is not None:
+        cmd.extend(["--tokenizer-revision", args.tokenizer_revision])
+
     if unknown_args:
         cmd.extend(unknown_args)
 
@@ -1073,6 +1079,8 @@ async def main():
     vllm_group.add_argument(
         "--gpu-memory-utilization", type=float, help="Fraction of VRAM vLLM may pre-allocate for KV-cache " "(passed through to vllm serve)."
     )
+    vllm_group.add_argument("--tokenizer", help="Path to the tokenizer to use for the model (passed through to vllm serve).")
+    vllm_group.add_argument("--tokenizer-revision", help="Revision of the tokenizer to use for the model (passed through to vllm serve).")
     vllm_group.add_argument("--max_model_len", type=int, default=16384, help="Upper bound (tokens) vLLM will allocate KV-cache for, lower if VLLM won't start")
     vllm_group.add_argument("--tensor-parallel-size", "-tp", type=int, default=1, help="Tensor parallel size for vLLM")
     vllm_group.add_argument("--data-parallel-size", "-dp", type=int, default=1, help="Data parallel size for vLLM")
